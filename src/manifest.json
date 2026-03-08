@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "name": "FocusGuard",
+  "version": "0.1.0",
+  "description": "Control and reduce time on distracting websites with blocking, daily limits, and deliberate unblock friction.",
+  "browser_specific_settings": {
+    "gecko": {
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation",
+    "webRequest",
+    "webRequestBlocking",
+    "alarms",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "FocusGuard",
+    "default_popup": "options/options.html",
+    "default_icon": {
+      "32": "assets/icon-48.png",
+      "48": "assets/icon-48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "browser_style": true,
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "assets/icon-48.png",
+    "96": "assets/icon-96.png"
+  },
+  "web_accessible_resources": [
+    "blocked/blocked.html",
+    "blocked/blocked.js",
+    "blocked/blocked.css"
+  ]
+}

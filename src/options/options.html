@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FocusGuard Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <h1>FocusGuard</h1>
+      <p>Configure blocked websites, daily limits, and unblock friction.</p>
+    </header>
+
+    <main>
+      <section id="block-list">
+        <h2>Blocked Websites</h2>
+        <form id="block-form">
+          <label for="block-host">Domain or URL</label>
+          <div class="input-row">
+            <input id="block-host" type="text" placeholder="example.com" required />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+        <ul id="block-items" class="item-list"></ul>
+      </section>
+
+      <section id="limit-list">
+        <h2>Daily Usage Limits</h2>
+        <form id="limit-form">
+          <div class="input-row">
+            <label class="sr-only" for="limit-host">Domain or URL</label>
+            <input id="limit-host" type="text" placeholder="example.com" required />
+          </div>
+          <div class="input-row">
+            <label class="sr-only" for="limit-minutes">Limit (minutes)</label>
+            <input id="limit-minutes" type="number" min="1" step="1" placeholder="15" required />
+            <button type="submit">Set Limit</button>
+          </div>
+        </form>
+        <ul id="limit-items" class="item-list"></ul>
+      </section>
+
+      <section id="usage-section">
+        <h2>Today’s Usage</h2>
+        <p id="usage-empty">No tracked usage yet.</p>
+        <ul id="usage-items" class="item-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p class="hint">
+        Removing a site requires a 10 minute wait after you start the unblock timer. Keep this page
+        open to use the countdown, or return later to finish the unblocking step.
+      </p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </footer>
+
+    <script src="options.js" type="module"></script>
+  </body>
+</html>
